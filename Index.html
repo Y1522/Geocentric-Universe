@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive geocentric universe visualization showing celestial bodies orbiting Earth with beautiful animations">
+  <meta name="keywords" content="geocentric, universe, astronomy, planets, animation, visualization">
+  <title>Geocentric Universe - Interactive Astronomical Visualization</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <h1 class="title">Geocentric Universe</h1>
+    <p class="subtitle">An Interactive Astronomical Visualization</p>
+  </div>
+</header>
+
+<nav class="controls">
+  <div class="control-group">
+    <button id="playPause" class="control-btn" aria-label="Play/Pause animation">
+      <span class="play-icon">⏸️</span>
+    </button>
+    <button id="speedControl" class="control-btn" aria-label="Animation speed">
+      <span class="speed-text">1x</span>
+    </button>
+    <button id="infoToggle" class="control-btn" aria-label="Toggle information panel">
+      <span class="info-icon">ℹ️</span>
+    </button>
+    <button id="gameToggle" class="control-btn game-btn" aria-label="Toggle game mode">
+      <span class="game-icon">🎮</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Game Panel -->
+<div class="game-panel" id="gamePanel">
+  <div class="game-header">
+    <h2>🌌 Planetary Alignment Challenge</h2>
+    <button id="closeGame" class="close-btn" aria-label="Close game">×</button>
+  </div>
+  
+  <div class="game-stats">
+    <div class="stat">
+      <span class="stat-label">Score:</span>
+      <span id="gameScore" class="stat-value">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Level:</span>
+      <span id="gameLevel" class="stat-value">1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Time:</span>
+      <span id="gameTime" class="stat-value">60s</span>
+    </div>
+  </div>
+
+  <div class="game-objective">
+    <h3>Current Challenge:</h3>
+    <p id="gameObjective">Align the Sun, Earth, and Moon in a straight line!</p>
+    <div class="alignment-indicator">
+      <div class="alignment-bar">
+        <div id="alignmentProgress" class="alignment-fill"></div>
+      </div>
+      <span id="alignmentPercent">0%</span>
+    </div>
+  </div>
+
+  <div class="game-controls">
+    <button id="startGame" class="game-action-btn">Start Game</button>
+    <button id="pauseGame" class="game-action-btn" disabled>Pause</button>
+    <button id="resetGame" class="game-action-btn">Reset</button>
+  </div>
+
+  <div class="game-modes">
+    <h3>Game Modes:</h3>
+    <div class="mode-buttons">
+      <button class="mode-btn active" data-mode="alignment" data-description="Classic mode where you align celestial bodies in straight lines. Perfect for beginners to learn planetary movements and timing.">🎯 Alignment</button>
+      <button class="mode-btn" data-mode="speed" data-description="Fast-paced 30-second challenges! Race against time to achieve as many alignments as possible. Tests your quick thinking and reflexes.">⚡ Speed Run</button>
+      <button class="mode-btn" data-mode="precision" data-description="Master-level difficulty requiring 98%+ alignment accuracy. Only the most skilled astronomers can achieve perfect precision.">🎯 Precision</button>
+      <button class="mode-btn" data-mode="memory" data-description="Remember specific planetary configurations and recreate them from memory. Enhances your understanding of orbital patterns.">🧠 Memory</button>
+    </div>
+    <div class="mode-description">
+      <div class="description-content">
+        <h4 id="modeTitle">🎯 Alignment Mode</h4>
+        <p id="modeDescription">Classic mode where you align celestial bodies in straight lines. Perfect for beginners to learn planetary movements and timing.</p>
+        <div class="mode-stats">
+          <div class="mode-stat">
+            <span class="stat-icon">⏱️</span>
+            <span id="modeTime">60 seconds</span>
+          </div>
+          <div class="mode-stat">
+            <span class="stat-icon">🎯</span>
+            <span id="modeDifficulty">Easy</span>
+          </div>
+          <div class="mode-stat">
+            <span class="stat-icon">⭐</span>
+            <span id="modeReward">100-300 pts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="achievements">
+    <h3>🏆 Achievements:</h3>
+    <div id="achievementsList" class="achievements-list">
+      <div class="achievement locked" data-achievement="first-alignment" title="Complete your first successful planetary alignment">
+        <span class="achievement-icon">🌟</span>
+        <div class="achievement-details">
+          <span class="achievement-name">First Alignment</span>
+          <span class="achievement-desc">Complete your first successful alignment</span>
+        </div>
+      </div>
+      <div class="achievement locked" data-achievement="speed-demon" title="Achieve 5 consecutive perfect alignments in a row">
+        <span class="achievement-icon">⚡</span>
+        <div class="achievement-details">
+          <span class="achievement-name">Speed Demon</span>
+          <span class="achievement-desc">Get 5x combo streak</span>
+        </div>
+      </div>
+      <div class="achievement locked" data-achievement="master-aligner" title="Reach level 5 by completing multiple challenge cycles">
+        <span class="achievement-icon">👑</span>
+        <div class="achievement-details">
+          <span class="achievement-name">Master Aligner</span>
+          <span class="achievement-desc">Reach level 5</span>
+        </div>
+      </div>
+      <div class="achievement locked" data-achievement="precision-master" title="Complete 3 perfect alignments in Precision Mode">
+        <span class="achievement-icon">🎯</span>
+        <div class="achievement-details">
+          <span class="achievement-name">Precision Master</span>
+          <span class="achievement-desc">3 perfect precision alignments</span>
+        </div>
+      </div>
+      <div class="achievement locked" data-achievement="speed-runner" title="Score 1000+ points in Speed Run mode">
+        <span class="achievement-icon">🏃‍♂️</span>
+        <div class="achievement-details">
+          <span class="achievement-name">Speed Runner</span>
+          <span class="achievement-desc">1000+ points in Speed Run</span>
+        </div>
+      </div>
+      <div class="achievement locked" data-achievement="memory-genius" title="Complete 5 memory challenges without mistakes">
+        <span class="achievement-icon">🧠</span>
+        <div class="achievement-details">
+          <span class="achievement-name">Memory Genius</span>
+          <span class="achievement-desc">5 perfect memory challenges</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Game Overlay Effects -->
+<div class="game-effects" id="gameEffects">
+  <div class="particle-container" id="particleContainer"></div>
+  <div class="success-message" id="successMessage">🌟 Perfect Alignment! 🌟</div>
+  <div class="combo-message" id="comboMessage">Combo x3!</div>
+</div>
+
+<aside class="info-panel" id="infoPanel">
+  <div class="info-content">
+    <h2>About the Geocentric Model</h2>
+    <p>The geocentric model places Earth at the center of the universe, with all celestial bodies orbiting around it. This was the prevailing astronomical model for over 1,000 years until the heliocentric model was accepted.</p>
+    <div class="celestial-bodies">
+      <h3>Celestial Bodies</h3>
+      <ul>
+        <li><span class="body-indicator earth"></span> Earth - Our home planet at the center</li>
+        <li><span class="body-indicator moon"></span> Moon - Earth's natural satellite</li>
+        <li><span class="body-indicator mercury"></span> Mercury - Closest to the Sun</li>
+        <li><span class="body-indicator venus"></span> Venus - The brightest planet</li>
+        <li><span class="body-indicator sun"></span> Sun - Our star</li>
+        <li><span class="body-indicator mars"></span> Mars - The red planet</li>
+        <li><span class="body-indicator jupiter"></span> Jupiter - The largest planet</li>
+        <li><span class="body-indicator saturn"></span> Saturn - The ringed planet</li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <h2>Loading Universe...</h2>
+    <p>Preparing celestial bodies for your journey</p>
+  </div>
+</div>
+
+<main class="main-content">
+<div class="universe">
+  <div class="orbit moon"></div>
+  <div class="orbit mercury"></div>
+  <div class="orbit venus"></div>
+  <div class="orbit sun"></div>
+  <div class="orbit mars"></div>
+  <div class="orbit jupiter"></div>
+  <div class="orbit saturn"></div>
+  <div class="orbit stars">
+    <div class="star" style="--j:0; --y:.1"></div>
+    <div class="star" style="--j:1; --y:.5"></div>
+    <div class="star" style="--j:2; --y:.2"></div>
+    <div class="star" style="--j:3; --y:.1"></div>
+    <div class="star" style="--j:4; --y:.6"></div>
+    <div class="star" style="--j:5; --y:.2"></div>
+    <div class="star" style="--j:6; --y:.9"></div>
+    <div class="star" style="--j:7; --y:.4"></div>
+    <div class="star" style="--j:8; --y:.3"></div>
+    <div class="star" style="--j:9; --y:.5"></div>
+    <div class="star" style="--j:10; --y:.3"></div>
+    <div class="star" style="--j:11; --y:.4"></div>
+    <div class="star" style="--j:12; --y:.7"></div>
+    <div class="star" style="--j:13; --y:.8"></div>
+    <div class="star" style="--j:14; --y:.1"></div>
+    <div class="star" style="--j:15; --y:.2"></div>
+    <div class="star" style="--j:16; --y:.9"></div>
+    <div class="star" style="--j:17; --y:.4"></div>
+    <div class="star" style="--j:18; --y:.3"></div>
+    <div class="star" style="--j:19; --y:.5"></div>
+    <div class="star" style="--j:20; --y:.9"></div>
+    <div class="star" style="--j:21; --y:.2"></div>
+    <div class="star" style="--j:22; --y:.6"></div>
+    <div class="star" style="--j:23; --y:.2"></div>
+    <div class="star" style="--j:24; --y:.8"></div>
+    <div class="star" style="--j:25; --y:.7"></div>
+    <div class="star" style="--j:26; --y:.1"></div>
+    <div class="star" style="--j:27; --y:.3"></div>
+    <div class="star" style="--j:28; --y:.4"></div>
+    <div class="star" style="--j:29; --y:.7"></div>
+    <div class="star" style="--j:30; --y:.8"></div>
+    <div class="star" style="--j:31; --y:.3"></div>
+    <div class="star" style="--j:32; --y:.4"></div>
+    <div class="star" style="--j:33; --y:.7"></div>
+    <div class="star" style="--j:34; --y:.8"></div>
+    <div class="star" style="--j:35; --y:.1"></div>
+    <div class="star" style="--j:36; --y:.2"></div>
+    <div class="star" style="--j:37; --y:.9"></div>
+    <div class="star" style="--j:38; --y:.4"></div>
+    <div class="star" style="--j:39; --y:.3"></div>
+    <div class="star" style="--j:40; --y:.2"></div>
+    <div class="star" style="--j:41; --y:.8"></div>
+    <div class="star" style="--j:42; --y:.7"></div>
+    <div class="star" style="--j:43; --y:.1"></div>
+  </div>
+  <div class="body-container earth">
+    <div class="human-lights"></div>
+  </div>
+  <div class="body-container moon">
+    <div class="crater crater-1"></div>
+    <div class="crater crater-2"></div>
+    <div class="crater crater-3"></div>
+    <div class="crater crater-4"></div>
+    <div class="crater crater-5"></div>
+    <div class="crater crater-6"></div>
+  </div>
+  <div class="body-container mercury">
+    <div class="crater crater-1"></div>
+    <div class="crater crater-2"></div>
+    <div class="crater crater-3"></div>
+    <div class="crater crater-4"></div>
+    <div class="crater crater-5"></div>
+    <div class="crater crater-6"></div>
+    <div class="crater crater-7"></div>
+    <div class="crater crater-8"></div>
+    <div class="crater crater-9"></div>
+    <div class="crater crater-10"></div>
+    <div class="crater crater-11"></div>
+    <div class="crater crater-12"></div>
+    <div class="crater crater-13"></div>
+    <div class="crater crater-14"></div>
+    <div class="crater crater-15"></div>
+    <div class="crater crater-16"></div>
+  </div>
+  <div class="body venus"></div>
+  <div class="body sun"></div>
+  <div class="body-container mars">
+    <div class="ice-cap"></div>
+  </div>
+  <div class="body jupiter"></div>
+  <div class="body-container saturn">
+    <div class="ring-far a"></div>
+    <div class="ring-far b"></div>
+    <div class="shadow"></div>
+    <div class="body-copy"></div>
+    <div class="storms">
+      <div class="storm"></div>
+      <div class="storm"></div>
+      <div class="storm"></div>
+    </div>
+  </div>
+  <div class="body-container nebula">
+    <div class="part a"></div>
+    <div class="part b"></div>
+    <div class="body-copy"></div>
+  </div>
+  <div class="body-container galaxy">
+    <div class="arms">
+      <div class="arm">
+        <div class="arm-depth" style="--d: 0">
+          <div class="arm-depth" style="--d: 1">
+            <div class="arm-depth" style="--d: 2">
+              <div class="arm-depth" style="--d: 3">
+                <div class="arm-depth" style="--d: 4">
+                  <div class="arm-depth" style="--d: 5">
+                    <div class="arm-depth" style="--d: 6">
+                                                    </div>
+                                                  </div>
+                                               </div>
+                                            </div>
+                                      </div>
+                              </div>
+                    </div>
+      </div>
+      <div class="arm">
+        <div class="arm-depth" style="--d: 0">
+          <div class="arm-depth" style="--d: 1">
+            <div class="arm-depth" style="--d: 2">
+              <div class="arm-depth" style="--d: 3">
+                <div class="arm-depth" style="--d: 4">
+                  <div class="arm-depth" style="--d: 5">
+                    <div class="arm-depth" style="--d: 6">
+                                                    </div>
+                                                  </div>
+                                               </div>
+                                            </div>
+                                      </div>
+                              </div>
+                    </div>
+      </div>
+    </div>
+    <div class="body-copy"></div>
+  </div>
+</div>
+</main>
+
+<script>
+// Performance optimization: Defer non-critical operations
+const deferredOperations = [];
+
+// Loading screen
+window.addEventListener('load', () => {
+  const loadingScreen = document.getElementById('loadingScreen');
+  
+  // Simulate loading time for better UX
+  setTimeout(() => {
+    loadingScreen.style.opacity = '0';
+    setTimeout(() => {
+      loadingScreen.style.display = 'none';
+      // Execute deferred operations
+      deferredOperations.forEach(op => op());
+    }, 500);
+  }, 1500);
+});
+
+// Animation controls
+let animationPaused = false;
+let currentSpeed = 1;
+const speedOptions = [0.25, 0.5, 1, 2, 4];
+let speedIndex = 2; // Start at 1x speed
+
+// Get control elements
+const playPauseBtn = document.getElementById('playPause');
+const speedBtn = document.getElementById('speedControl');
+const infoBtn = document.getElementById('infoToggle');
+const infoPanel = document.getElementById('infoPanel');
+const universe = document.querySelector('.universe');
+
+// Play/Pause functionality
+playPauseBtn.addEventListener('click', () => {
+  animationPaused = !animationPaused;
+  
+  if (animationPaused) {
+    universe.style.animationPlayState = 'paused';
+    universe.querySelectorAll('*').forEach(el => {
+      el.style.animationPlayState = 'paused';
+    });
+    playPauseBtn.querySelector('.play-icon').textContent = '▶️';
+  } else {
+    universe.style.animationPlayState = 'running';
+    universe.querySelectorAll('*').forEach(el => {
+      el.style.animationPlayState = 'running';
+    });
+    playPauseBtn.querySelector('.play-icon').textContent = '⏸️';
+  }
+});
+
+// Speed control functionality
+speedBtn.addEventListener('click', () => {
+  speedIndex = (speedIndex + 1) % speedOptions.length;
+  currentSpeed = speedOptions[speedIndex];
+  
+  document.documentElement.style.setProperty('--day', `${14 / currentSpeed}s`);
+  speedBtn.querySelector('.speed-text').textContent = `${currentSpeed}x`;
+});
+
+// Info panel toggle
+infoBtn.addEventListener('click', () => {
+  infoPanel.classList.toggle('visible');
+});
+
+// Game System
+class PlanetaryGame {
+  constructor() {
+    this.score = 0;
+    this.level = 1;
+    this.timeLeft = 60;
+    this.isPlaying = false;
+    this.isPaused = false;
+    this.currentMode = 'alignment';
+    this.combo = 0;
+    this.achievements = new Set();
+    this.gameTimer = null;
+    this.challenges = [
+      { planets: ['sun', 'earth', 'moon'], description: 'Align the Sun, Earth, and Moon!', points: 100 },
+      { planets: ['mercury', 'venus', 'earth'], description: 'Align Mercury, Venus, and Earth!', points: 150 },
+      { planets: ['mars', 'jupiter', 'saturn'], description: 'Align the outer planets!', points: 200 },
+      { planets: ['sun', 'mercury', 'venus', 'earth'], description: 'Perfect inner system alignment!', points: 300 }
+    ];
+    this.currentChallenge = 0;
+    this.init();
+  }
+
+  init() {
+    this.bindEvents();
+    this.loadAchievements();
+  }
+
+  bindEvents() {
+    const gameBtn = document.getElementById('gameToggle');
+    const gamePanel = document.getElementById('gamePanel');
+    const closeBtn = document.getElementById('closeGame');
+    const startBtn = document.getElementById('startGame');
+    const pauseBtn = document.getElementById('pauseGame');
+    const resetBtn = document.getElementById('resetGame');
+    const modeButtons = document.querySelectorAll('.mode-btn');
+
+    gameBtn.addEventListener('click', () => this.toggleGamePanel());
+    closeBtn.addEventListener('click', () => this.closeGame());
+    startBtn.addEventListener('click', () => this.startGame());
+    pauseBtn.addEventListener('click', () => this.togglePause());
+    resetBtn.addEventListener('click', () => this.resetGame());
+
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => this.switchMode(btn.dataset.mode));
+      btn.addEventListener('mouseenter', () => this.showModeDescription(btn));
+    });
+
+    // Close game panel when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!gamePanel.contains(e.target) && !gameBtn.contains(e.target)) {
+        if (gamePanel.classList.contains('visible') && !this.isPlaying) {
+          this.closeGame();
+        }
+      }
+    });
+  }
+
+  toggleGamePanel() {
+    const gamePanel = document.getElementById('gamePanel');
+    gamePanel.classList.toggle('visible');
+    if (gamePanel.classList.contains('visible')) {
+      this.updateDisplay();
+    }
+  }
+
+  closeGame() {
+    document.getElementById('gamePanel').classList.remove('visible');
+    if (this.isPlaying) {
+      this.pauseGame();
+    }
+  }
+
+  startGame() {
+    this.isPlaying = true;
+    this.isPaused = false;
+    
+    // Set time based on game mode
+    switch(this.currentMode) {
+      case 'speed':
+        this.timeLeft = 30;
+        break;
+      case 'precision':
+        this.timeLeft = 90;
+        break;
+      case 'memory':
+        this.timeLeft = 120;
+        break;
+      default:
+        this.timeLeft = 60;
+    }
+    
+    this.score = 0;
+    this.level = 1;
+    this.combo = 0;
+    this.currentChallenge = 0;
+    
+    document.getElementById('startGame').disabled = true;
+    document.getElementById('pauseGame').disabled = false;
+    
+    this.setCurrentChallenge();
+    this.startTimer();
+    this.startGameLoop();
+    this.playSound('gameStart');
+  }
+
+  togglePause() {
+    if (this.isPaused) {
+      this.resumeGame();
+    } else {
+      this.pauseGame();
+    }
+  }
+
+  pauseGame() {
+    this.isPaused = true;
+    document.getElementById('pauseGame').textContent = 'Resume';
+    if (this.gameTimer) {
+      clearInterval(this.gameTimer);
+    }
+  }
+
+  resumeGame() {
+    this.isPaused = false;
+    document.getElementById('pauseGame').textContent = 'Pause';
+    this.startTimer();
+  }
+
+  resetGame() {
+    this.isPlaying = false;
+    this.isPaused = false;
+    this.timeLeft = 60;
+    this.score = 0;
+    this.level = 1;
+    this.combo = 0;
+    this.currentChallenge = 0;
+    
+    if (this.gameTimer) {
+      clearInterval(this.gameTimer);
+    }
+    
+    document.getElementById('startGame').disabled = false;
+    document.getElementById('pauseGame').disabled = true;
+    document.getElementById('pauseGame').textContent = 'Pause';
+    
+    this.updateDisplay();
+    this.setCurrentChallenge();
+  }
+
+  startTimer() {
+    this.gameTimer = setInterval(() => {
+      if (!this.isPaused) {
+        this.timeLeft--;
+        this.updateDisplay();
+        
+        if (this.timeLeft <= 0) {
+          this.endGame();
+        }
+      }
+    }, 1000);
+  }
+
+  startGameLoop() {
+    const gameLoop = () => {
+      if (this.isPlaying && !this.isPaused) {
+        this.checkAlignment();
+        requestAnimationFrame(gameLoop);
+      }
+    };
+    gameLoop();
+  }
+
+  checkAlignment() {
+    const challenge = this.challenges[this.currentChallenge];
+    const planets = challenge.planets;
+    const positions = this.getPlanetPositions(planets);
+    const alignment = this.calculateAlignment(positions);
+    
+    this.updateAlignmentIndicator(alignment);
+    
+    // Different thresholds based on game mode
+    let perfectThreshold = 95;
+    let goodThreshold = 80;
+    
+    switch(this.currentMode) {
+      case 'precision':
+        perfectThreshold = 98;
+        goodThreshold = 90;
+        break;
+      case 'speed':
+        perfectThreshold = 90;
+        goodThreshold = 75;
+        break;
+      case 'memory':
+        perfectThreshold = 96;
+        goodThreshold = 85;
+        break;
+    }
+    
+    if (alignment > perfectThreshold) {
+      this.onPerfectAlignment();
+    } else if (alignment > goodThreshold) {
+      this.onGoodAlignment(alignment);
+    }
+  }
+
+  getPlanetPositions(planetNames) {
+    const positions = {};
+    planetNames.forEach(name => {
+      const element = document.querySelector(`.body-container.${name}, .body.${name}`);
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        positions[name] = {
+          x: rect.left + rect.width / 2,
+          y: rect.top + rect.height / 2
+        };
+      }
+    });
+    return positions;
+  }
+
+  calculateAlignment(positions) {
+    const planetNames = Object.keys(positions);
+    if (planetNames.length < 2) return 0;
+    
+    // Calculate if planets are roughly in a line
+    const points = planetNames.map(name => positions[name]);
+    let totalDeviation = 0;
+    
+    for (let i = 1; i < points.length - 1; i++) {
+      const deviation = this.pointToLineDistance(
+        points[i], points[0], points[points.length - 1]
+      );
+      totalDeviation += deviation;
+    }
+    
+    const maxDeviation = 200; // pixels
+    const alignment = Math.max(0, 100 - (totalDeviation / maxDeviation) * 100);
+    return Math.min(100, alignment);
+  }
+
+  pointToLineDistance(point, lineStart, lineEnd) {
+    const A = point.x - lineStart.x;
+    const B = point.y - lineStart.y;
+    const C = lineEnd.x - lineStart.x;
+    const D = lineEnd.y - lineStart.y;
+    
+    const dot = A * C + B * D;
+    const lenSq = C * C + D * D;
+    const param = lenSq !== 0 ? dot / lenSq : -1;
+    
+    let xx, yy;
+    if (param < 0) {
+      xx = lineStart.x;
+      yy = lineStart.y;
+    } else if (param > 1) {
+      xx = lineEnd.x;
+      yy = lineEnd.y;
+    } else {
+      xx = lineStart.x + param * C;
+      yy = lineStart.y + param * D;
+    }
+    
+    const dx = point.x - xx;
+    const dy = point.y - yy;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  onPerfectAlignment() {
+    const challenge = this.challenges[this.currentChallenge];
+    this.score += challenge.points * (this.combo + 1);
+    this.combo++;
+    
+    this.showSuccessMessage();
+    this.createParticleEffect();
+    this.playSound('success');
+    
+    this.checkAchievements();
+    this.nextChallenge();
+    this.updateDisplay();
+  }
+
+  onGoodAlignment(alignment) {
+    // Small bonus for good alignment
+    if (Math.random() < 0.1) { // 10% chance
+      this.score += Math.floor(alignment / 10);
+      this.updateDisplay();
+    }
+  }
+
+  nextChallenge() {
+    this.currentChallenge = (this.currentChallenge + 1) % this.challenges.length;
+    if (this.currentChallenge === 0) {
+      this.level++;
+      this.timeLeft += 10; // Bonus time for completing a level
+    }
+    this.setCurrentChallenge();
+  }
+
+  setCurrentChallenge() {
+    const challenge = this.challenges[this.currentChallenge];
+    document.getElementById('gameObjective').textContent = challenge.description;
+  }
+
+  updateAlignmentIndicator(alignment) {
+    const progress = document.getElementById('alignmentProgress');
+    const percent = document.getElementById('alignmentPercent');
+    
+    progress.style.width = `${alignment}%`;
+    percent.textContent = `${Math.floor(alignment)}%`;
+    
+    // Color coding
+    if (alignment > 90) {
+      progress.style.background = 'linear-gradient(90deg, #10b981, #34d399)';
+    } else if (alignment > 70) {
+      progress.style.background = 'linear-gradient(90deg, #f59e0b, #fbbf24)';
+    } else {
+      progress.style.background = 'linear-gradient(90deg, #ef4444, #f87171)';
+    }
+  }
+
+  switchMode(mode) {
+    this.currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    
+    this.updateModeDescription(mode);
+    
+    if (this.isPlaying) {
+      this.resetGame();
+    }
+  }
+
+  showModeDescription(btn) {
+    if (!btn.classList.contains('active')) {
+      this.updateModeDescription(btn.dataset.mode, true);
+    }
+  }
+
+  updateModeDescription(mode, isPreview = false) {
+    const modeData = {
+      alignment: {
+        title: '🎯 Alignment Mode',
+        description: 'Classic mode where you align celestial bodies in straight lines. Perfect for beginners to learn planetary movements and timing.',
+        time: '60 seconds',
+        difficulty: 'Easy',
+        reward: '100-300 pts'
+      },
+      speed: {
+        title: '⚡ Speed Run Mode',
+        description: 'Fast-paced 30-second challenges! Race against time to achieve as many alignments as possible. Tests your quick thinking and reflexes.',
+        time: '30 seconds',
+        difficulty: 'Medium',
+        reward: '50-500 pts'
+      },
+      precision: {
+        title: '🎯 Precision Mode',
+        description: 'Master-level difficulty requiring 98%+ alignment accuracy. Only the most skilled astronomers can achieve perfect precision.',
+        time: '90 seconds',
+        difficulty: 'Hard',
+        reward: '200-1000 pts'
+      },
+      memory: {
+        title: '🧠 Memory Mode',
+        description: 'Remember specific planetary configurations and recreate them from memory. Enhances your understanding of orbital patterns.',
+        time: '120 seconds',
+        difficulty: 'Expert',
+        reward: '300-1500 pts'
+      }
+    };
+
+    const data = modeData[mode];
+    if (data) {
+      document.getElementById('modeTitle').textContent = data.title;
+      document.getElementById('modeDescription').textContent = data.description;
+      document.getElementById('modeTime').textContent = data.time;
+      document.getElementById('modeDifficulty').textContent = data.difficulty;
+      document.getElementById('modeReward').textContent = data.reward;
+      
+      // Add visual feedback for preview
+      const descriptionEl = document.querySelector('.mode-description');
+      if (isPreview) {
+        descriptionEl.style.opacity = '0.7';
+        setTimeout(() => {
+          if (!document.querySelector(`[data-mode="${mode}"]`).classList.contains('active')) {
+            this.updateModeDescription(this.currentMode);
+          }
+        }, 2000);
+      } else {
+        descriptionEl.style.opacity = '1';
+      }
+    }
+  }
+
+  checkAchievements() {
+    // First Alignment
+    if (!this.achievements.has('first-alignment') && this.score > 0) {
+      this.unlockAchievement('first-alignment');
+    }
+    
+    // Speed Demon - 5x combo
+    if (!this.achievements.has('speed-demon') && this.combo >= 5) {
+      this.unlockAchievement('speed-demon');
+    }
+    
+    // Master Aligner - Level 5
+    if (!this.achievements.has('master-aligner') && this.level >= 5) {
+      this.unlockAchievement('master-aligner');
+    }
+    
+    // Precision Master - 3 perfect alignments in Precision Mode
+    if (!this.achievements.has('precision-master') && 
+        this.currentMode === 'precision' && 
+        this.combo >= 3) {
+      this.unlockAchievement('precision-master');
+    }
+    
+    // Speed Runner - 1000+ points in Speed Run mode
+    if (!this.achievements.has('speed-runner') && 
+        this.currentMode === 'speed' && 
+        this.score >= 1000) {
+      this.unlockAchievement('speed-runner');
+    }
+    
+    // Memory Genius - 5 perfect memory challenges (simplified for now)
+    if (!this.achievements.has('memory-genius') && 
+        this.currentMode === 'memory' && 
+        this.level >= 3) {
+      this.unlockAchievement('memory-genius');
+    }
+  }
+
+  unlockAchievement(id) {
+    this.achievements.add(id);
+    const element = document.querySelector(`[data-achievement="${id}"]`);
+    if (element) {
+      element.classList.remove('locked');
+      element.classList.add('unlocked');
+    }
+    this.saveAchievements();
+    this.showAchievementNotification(id);
+  }
+
+  showSuccessMessage() {
+    const message = document.getElementById('successMessage');
+    message.style.display = 'block';
+    message.style.animation = 'successPulse 1s ease-out';
+    setTimeout(() => {
+      message.style.display = 'none';
+      message.style.animation = '';
+    }, 1000);
+  }
+
+  showAchievementNotification(id) {
+    const notification = document.createElement('div');
+    notification.className = 'achievement-notification';
+    notification.innerHTML = `🏆 Achievement Unlocked: ${id.replace('-', ' ').toUpperCase()}!`;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.remove();
+    }, 3000);
+  }
+
+  createParticleEffect() {
+    const container = document.getElementById('particleContainer');
+    
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 0.5 + 's';
+      container.appendChild(particle);
+      
+      setTimeout(() => particle.remove(), 2000);
+    }
+  }
+
+  playSound(type) {
+    // Audio context for sound effects
+    if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      switch (type) {
+        case 'success':
+          oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+          oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+          oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+          break;
+        case 'gameStart':
+          oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4
+          break;
+      }
+      
+      gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      
+      oscillator.start(audioContext.currentTime);
+      oscillator.stop(audioContext.currentTime + 0.5);
+    }
+  }
+
+  endGame() {
+    this.isPlaying = false;
+    this.isPaused = false;
+    
+    if (this.gameTimer) {
+      clearInterval(this.gameTimer);
+    }
+    
+    document.getElementById('startGame').disabled = false;
+    document.getElementById('pauseGame').disabled = true;
+    
+    alert(`Game Over! Final Score: ${this.score} | Level: ${this.level}`);
+    this.resetGame();
+  }
+
+  updateDisplay() {
+    document.getElementById('gameScore').textContent = this.score;
+    document.getElementById('gameLevel').textContent = this.level;
+    document.getElementById('gameTime').textContent = `${this.timeLeft}s`;
+  }
+
+  saveAchievements() {
+    localStorage.setItem('planetaryGameAchievements', JSON.stringify([...this.achievements]));
+  }
+
+  loadAchievements() {
+    const saved = localStorage.getItem('planetaryGameAchievements');
+    if (saved) {
+      this.achievements = new Set(JSON.parse(saved));
+      this.achievements.forEach(id => {
+        const element = document.querySelector(`[data-achievement="${id}"]`);
+        if (element) {
+          element.classList.remove('locked');
+          element.classList.add('unlocked');
+        }
+      });
+    }
+  }
+}
+
+// Initialize game
+let planetaryGame;
+
+// Close info panel when clicking outside
+document.addEventListener('click', (e) => {
+  if (!infoPanel.contains(e.target) && !infoBtn.contains(e.target)) {
+    infoPanel.classList.remove('visible');
+  }
+});
+
+// Keyboard controls
+document.addEventListener('keydown', (e) => {
+  switch(e.key) {
+    case ' ':
+      e.preventDefault();
+      playPauseBtn.click();
+      break;
+    case 's':
+    case 'S':
+      speedBtn.click();
+      break;
+    case 'i':
+    case 'I':
+      infoBtn.click();
+      break;
+    case 'g':
+    case 'G':
+      document.getElementById('gameToggle').click();
+      break;
+    case 'Enter':
+      if (planetaryGame && !planetaryGame.isPlaying) {
+        document.getElementById('startGame').click();
+      }
+      break;
+  }
+});
+
+// Add hover effects for celestial bodies (performance optimized)
+const addHoverEffects = () => {
+  const bodies = document.querySelectorAll('.body, .body-container');
+  
+  bodies.forEach(body => {
+    body.addEventListener('mouseenter', () => {
+      body.classList.add('hovered');
+    });
+    
+    body.addEventListener('mouseleave', () => {
+      body.classList.remove('hovered');
+    });
+  });
+};
+
+// Defer hover effects until after loading
+deferredOperations.push(addHoverEffects);
+
+// Performance monitoring
+const performanceObserver = new PerformanceObserver((list) => {
+  const entries = list.getEntries();
+  entries.forEach((entry) => {
+    if (entry.entryType === 'measure') {
+      console.log(`Performance: ${entry.name} took ${entry.duration}ms`);
+    }
+  });
+});
+
+if ('PerformanceObserver' in window) {
+  performanceObserver.observe({ entryTypes: ['measure', 'navigation'] });
+}
+
+// Initialize game after DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  planetaryGame = new PlanetaryGame();
+});
+</script>
+
+</body>
+</html>
+            
