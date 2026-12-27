@@ -1,0 +1,73 @@
+<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geocentric Universe">
+  <title>Geocentric Universe</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0b1026"/>
+      <stop offset="100%" stop-color="#070d24"/>
+    </linearGradient>
+    <linearGradient id="tGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00abfa">
+        <animate attributeName="stop-color" values="#00abfa;#915eff;#2dd4bf;#00abfa" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#915eff">
+        <animate attributeName="stop-color" values="#915eff;#2dd4bf;#00abfa;#915eff" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <radialGradient id="o1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00abfa" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#00abfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="o2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#915eff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#915eff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="rc"><rect width="1200" height="260" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#rc)">
+    <rect width="1200" height="260" fill="url(#bg)"/>
+    <g stroke="#94a3ff" stroke-opacity="0.055"><line x1="60" y1="0" x2="60" y2="260"/><line x1="120" y1="0" x2="120" y2="260"/><line x1="180" y1="0" x2="180" y2="260"/><line x1="240" y1="0" x2="240" y2="260"/><line x1="300" y1="0" x2="300" y2="260"/><line x1="360" y1="0" x2="360" y2="260"/><line x1="420" y1="0" x2="420" y2="260"/><line x1="480" y1="0" x2="480" y2="260"/><line x1="540" y1="0" x2="540" y2="260"/><line x1="600" y1="0" x2="600" y2="260"/><line x1="660" y1="0" x2="660" y2="260"/><line x1="720" y1="0" x2="720" y2="260"/><line x1="780" y1="0" x2="780" y2="260"/><line x1="840" y1="0" x2="840" y2="260"/><line x1="900" y1="0" x2="900" y2="260"/><line x1="960" y1="0" x2="960" y2="260"/><line x1="1020" y1="0" x2="1020" y2="260"/><line x1="1080" y1="0" x2="1080" y2="260"/><line x1="1140" y1="0" x2="1140" y2="260"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/></g>
+    <circle cx="220" cy="60" r="220" fill="url(#o1)">
+      <animate attributeName="cx" values="220;290;220" dur="13s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1010" cy="180" r="220" fill="url(#o2)">
+      <animate attributeName="cy" values="180;130;180" dur="11s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="441.6" cy="164.8" r="1.0" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.2s" begin="3.0s" repeatCount="indefinite"/></circle><circle cx="1041.6" cy="104.0" r="1.0" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.5s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="906.2" cy="23.6" r="0.8" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.3s" begin="3.7s" repeatCount="indefinite"/></circle><circle cx="746.5" cy="171.5" r="0.8" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.4s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="729.3" cy="70.8" r="1.0" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.4s" begin="3.2s" repeatCount="indefinite"/></circle><circle cx="1049.3" cy="50.2" r="1.6" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.1s" begin="1.3s" repeatCount="indefinite"/></circle><circle cx="116.7" cy="212.6" r="1.6" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.3s" begin="2.3s" repeatCount="indefinite"/></circle><circle cx="413.6" cy="220.2" r="1.6" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.7s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="280.9" cy="62.2" r="1.3" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.9s" begin="2.5s" repeatCount="indefinite"/></circle><circle cx="445.3" cy="203.7" r="1.3" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.2s" begin="2.3s" repeatCount="indefinite"/></circle><circle cx="184.7" cy="18.2" r="1.3" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.3s" begin="3.7s" repeatCount="indefinite"/></circle><circle cx="867.8" cy="26.9" r="1.3" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.1s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="866.7" cy="145.2" r="1.3" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.9s" begin="2.2s" repeatCount="indefinite"/></circle><circle cx="410.9" cy="98.5" r="1.0" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.6s" begin="2.6s" repeatCount="indefinite"/></circle><circle cx="1117.8" cy="165.6" r="1.6" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.7s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="1016.8" cy="103.1" r="1.0" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.8s" begin="2.8s" repeatCount="indefinite"/></circle><circle cx="109.3" cy="125.7" r="0.8" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.3s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="1170.4" cy="123.8" r="1.6" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.3s" begin="3.6s" repeatCount="indefinite"/></circle><circle cx="742.6" cy="148.5" r="0.8" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.9s" begin="3.3s" repeatCount="indefinite"/></circle><circle cx="650.7" cy="206.0" r="1.3" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.2s" begin="1.9s" repeatCount="indefinite"/></circle><circle cx="257.0" cy="108.5" r="0.8" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.3s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="477.1" cy="72.0" r="1.6" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.6s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="189.8" cy="79.2" r="1.3" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.4s" begin="2.8s" repeatCount="indefinite"/></circle><circle cx="326.7" cy="62.9" r="1.3" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.5s" begin="2.7s" repeatCount="indefinite"/></circle><circle cx="408.2" cy="54.0" r="1.3" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.2s" begin="3.9s" repeatCount="indefinite"/></circle><circle cx="927.3" cy="21.9" r="0.8" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.9s" begin="2.2s" repeatCount="indefinite"/></circle><circle cx="325.6" cy="138.5" r="1.6" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.4s" begin="1.4s" repeatCount="indefinite"/></circle><circle cx="1082.6" cy="111.4" r="1.6" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.9s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="182.3" cy="35.7" r="1.0" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.4s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="769.0" cy="108.4" r="0.8" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.3s" begin="3.6s" repeatCount="indefinite"/></circle><circle cx="918.6" cy="144.7" r="1.3" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.7s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="181.9" cy="56.9" r="1.0" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.7s" begin="3.0s" repeatCount="indefinite"/></circle><circle cx="1119.7" cy="150.4" r="0.8" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.6s" begin="2.5s" repeatCount="indefinite"/></circle><circle cx="865.0" cy="67.7" r="1.3" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.5s" begin="3.6s" repeatCount="indefinite"/></circle><circle cx="33.5" cy="209.6" r="0.8" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.6s" begin="2.5s" repeatCount="indefinite"/></circle><circle cx="898.4" cy="123.9" r="1.6" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.4s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="703.4" cy="116.1" r="1.6" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.8s" begin="4.0s" repeatCount="indefinite"/></circle><circle cx="66.8" cy="106.6" r="1.3" fill="#eef2ff" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.7s" begin="2.2s" repeatCount="indefinite"/></circle><circle cx="892.5" cy="128.9" r="1.6" fill="#99f6e4" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="2.8s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="1133.0" cy="107.9" r="0.8" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="4.4s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="970.7" cy="161.3" r="1.3" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="5.3s" begin="0.1s" repeatCount="indefinite"/></circle><circle cx="302.5" cy="106.4" r="1.6" fill="#ddd6fe" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.9s" begin="2.9s" repeatCount="indefinite"/></circle><circle cx="1028.8" cy="126.4" r="1.0" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.5s" begin="3.6s" repeatCount="indefinite"/></circle><circle cx="817.7" cy="85.7" r="1.0" fill="#bae6fd" opacity="0.25"><animate attributeName="opacity" values="0.18;0.92;0.18" dur="3.7s" begin="3.4s" repeatCount="indefinite"/></circle>
+
+    <!-- Right orbital emblem -->
+    <g transform="translate(1015, 130)">
+      <ellipse cx="0" cy="0" rx="108" ry="38" stroke="#00abfa" stroke-opacity="0.45" stroke-width="1.3" transform="rotate(-18)"/>
+      <circle cx="0" cy="0" r="82" stroke="#915eff" stroke-opacity="0.22" stroke-dasharray="5 7">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+      </circle>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+        <circle cx="82" cy="0" r="5" fill="#2dd4bf"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="180" to="-180" dur="20s" repeatCount="indefinite"/>
+        <circle cx="82" cy="0" r="4" fill="#00abfa"/>
+      </g>
+      <circle cx="0" cy="0" r="48" fill="#0d1430" stroke="url(#tGrad)" stroke-width="1.8"/>
+      <g transform="translate(-22, -22) scale(1.833)">
+        <circle cx="12" cy="12" r="4" fill="#915eff"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)" stroke="#915eff" stroke-width="1.9" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Left copy -->
+    <g transform="translate(56, 44)">
+      <text x="0" y="18" fill="#2dd4bf" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.4">INTERACTIVE ASTRONOMY · @Y1522</text>
+      <text x="0" y="76" fill="url(#tGrad)" font-family="'Space Grotesk', 'Segoe UI', system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="-0.8">Geocentric Universe</text>
+      <text x="0" y="114" fill="#cbd5e1" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="16.5">Interactive astronomical visualization of Earth-centered orbits with 4 game modes &amp; achievements</text>
+      <rect x="0" y="132" width="128" height="3" rx="1.5" fill="url(#tGrad)"/>
+      <g transform="translate(0, 152)">
+        <g transform="translate(0, 0)"><rect width="78" height="28" rx="14" fill="#0d1533" stroke="#915eff" stroke-opacity="0.45" stroke-width="1"/><text x="39.0" y="18" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">HTML5</text></g><g transform="translate(88, 0)"><rect width="123" height="28" rx="14" fill="#0d1533" stroke="#915eff" stroke-opacity="0.45" stroke-width="1"/><text x="61.5" y="18" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">CSS3 Animations</text></g><g transform="translate(221, 0)"><rect width="105" height="28" rx="14" fill="#0d1533" stroke="#915eff" stroke-opacity="0.45" stroke-width="1"/><text x="52.5" y="18" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">4 Game Modes</text></g><g transform="translate(336, 0)"><rect width="85" height="28" rx="14" fill="#0d1533" stroke="#915eff" stroke-opacity="0.45" stroke-width="1"/><text x="42.5" y="18" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600">Live Demo</text></g>
+      </g>
+    </g>
+
+    <!-- Bottom glow line + border -->
+    <rect x="0" y="257" width="1200" height="3" fill="url(#tGrad)" opacity="0.8"/>
+    <rect x="1" y="1" width="1198" height="258" rx="19" stroke="#94a3ff" stroke-opacity="0.2" stroke-width="1.4"/>
+  </g>
+</svg>
